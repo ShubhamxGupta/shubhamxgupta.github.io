@@ -1,14 +1,14 @@
 {
   "username": "ShubhamxGupta",
   "profileUrl": "https://leetcode.com/u/ShubhamxGupta/",
-  "updatedAt": "2026-12-09T09:08:46.748Z",
-  "ranking": 59611,
-  "reputation": 911,
-  "totalSolved": 854,
+  "updatedAt": "2026-12-10T12:35:59.061Z",
+  "ranking": 58858,
+  "reputation": 913,
+  "totalSolved": 856,
   "totalQuestions": 4138,
   "acceptanceRate": 84.8,
   "easy": {
-    "solved": 505,
+    "solved": 506,
     "total": 979
   },
   "medium": {
@@ -16,7 +16,7 @@
     "total": 2160
   },
   "hard": {
-    "solved": 51,
+    "solved": 52,
     "total": 999
   },
   "contest": {
@@ -28,7 +28,7 @@
   },
   "calendar": {
     "streak": 59,
-    "totalActiveDays": 227
+    "totalActiveDays": 228
   },
   "topBadges": [
     {
