@@ -1,6 +1,3 @@
-"use client";
-
-import {motion} from "framer-motion";
 import Section from "@/components/ui/Section";
 import {Brain, Cpu, Globe, Award, Sparkles} from "lucide-react";
 import {LeetCodeCard} from "@/components/ui/LeetCodeCard";
@@ -120,51 +117,31 @@ export default function Skills() {
     return (
         <Section
             id="skills"
-            className="relative py-28 sm:py-36 overflow-hidden border-t border-stone-200/80 dark:border-stone-800/80"
+            className="relative py-28 sm:py-36 overflow-clip border-t border-stone-200/80 dark:border-stone-800/80"
         >
             <div className="max-w-5xl mx-auto px-6 relative z-10">
                 {/* Header */}
                 <div className="mb-14 text-center sm:text-left">
-                    <motion.div
-                        initial={{opacity: 0, y: 12}}
-                        whileInView={{opacity: 1, y: 0}}
-                        viewport={{once: true}}
-                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-stone-100 dark:bg-[#1c1917] border border-stone-200/80 dark:border-stone-800/80 text-stone-600 dark:text-stone-400 text-xs font-mono font-medium uppercase tracking-wider mb-4"
-                    >
+                    <div className="reveal inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-stone-100 dark:bg-[#1c1917] border border-stone-200/80 dark:border-stone-800/80 text-stone-600 dark:text-stone-400 text-xs font-mono font-medium uppercase tracking-wider mb-4">
                         <Sparkles size={13} className="text-indigo-500" />
                         <span>Technical Arsenal</span>
-                    </motion.div>
-                    <motion.h2
-                        initial={{opacity: 0, y: 16}}
-                        whileInView={{opacity: 1, y: 0}}
-                        viewport={{once: true}}
-                        transition={{delay: 0.1}}
-                        className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stone-900 dark:text-[#fafaf9]"
-                    >
+                    </div>
+                    <h2 className="reveal font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stone-900 dark:text-[#fafaf9]">
                         Skills &amp; Capabilities
-                    </motion.h2>
-                    <motion.p
-                        initial={{opacity: 0, y: 16}}
-                        whileInView={{opacity: 1, y: 0}}
-                        viewport={{once: true}}
-                        transition={{delay: 0.15}}
-                        className="mt-3 text-base sm:text-lg text-stone-600 dark:text-stone-400 max-w-2xl font-normal leading-relaxed"
-                    >
+                    </h2>
+                    <p className="reveal mt-3 text-base sm:text-lg text-stone-600 dark:text-stone-400 max-w-2xl font-normal leading-relaxed">
                         Tools, runtimes, and engineering frameworks I leverage to design intelligent machine learning pipelines and resilient platforms.
-                    </motion.p>
+                    </p>
                 </div>
 
                 {/* Categorized Bento Clusters */}
                 <div className="space-y-12">
-                    {skillClusters.map((cluster, clusterIdx) => {
+                    {skillClusters.map((cluster) => {
                         const Icon = cluster.icon;
                         return (
-                            <motion.div
+                            <div
                                 key={cluster.title}
-                                initial={{opacity: 0, y: 24}}
-                                whileInView={{opacity: 1, y: 0}}
-                                viewport={{once: true}}
-                                transition={{duration: 0.5, delay: clusterIdx * 0.1}}
+                                className="reveal"
                             >
                                 <div className="flex items-center gap-2.5 mb-5">
                                     <div className="p-1.5 rounded-lg bg-stone-100 dark:bg-[#1c1917] border border-stone-200/80 dark:border-stone-800/80">
@@ -202,19 +179,13 @@ export default function Skills() {
                                         </div>
                                     ))}
                                 </div>
-                            </motion.div>
+                            </div>
                         );
                     })}
                 </div>
 
                 {/* Algorithmic Excellence / LeetCode Showcase */}
-                <motion.div
-                    initial={{opacity: 0, y: 24}}
-                    whileInView={{opacity: 1, y: 0}}
-                    viewport={{once: true}}
-                    transition={{duration: 0.5, delay: 0.2}}
-                    className="mt-20 pt-12 border-t border-stone-200/80 dark:border-stone-800/80"
-                >
+                <div className="reveal mt-20 pt-12 border-t border-stone-200/80 dark:border-stone-800/80">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
                         <div>
                             <div className="flex items-center gap-2 mb-1">
@@ -230,7 +201,7 @@ export default function Skills() {
                     </div>
 
                     <LeetCodeCard />
-                </motion.div>
+                </div>
             </div>
         </Section>
     );

@@ -62,14 +62,9 @@ export default function WritingDetailClient({post}: { post: Post }) {
                             ))}
                         </div>
 
-                        <motion.h1
-                            initial={{opacity: 0, y: 12}}
-                            animate={{opacity: 1, y: 0}}
-                            transition={{duration: 0.4}}
-                            className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stone-900 dark:text-[#fafaf9] mb-6 leading-tight"
-                        >
+                        <h1 className="fade-up font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stone-900 dark:text-[#fafaf9] mb-6 leading-tight">
                             {post.title}
-                        </motion.h1>
+                        </h1>
 
                         <div className="flex flex-wrap items-center justify-between gap-4 py-4 border-y border-stone-200/80 dark:border-stone-800/80 text-xs font-mono text-stone-500 dark:text-stone-400">
                             <div className="flex items-center gap-4">

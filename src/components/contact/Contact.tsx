@@ -3,7 +3,6 @@
 import React, {useState} from "react";
 import {useForm} from "react-hook-form";
 import emailjs from "@emailjs/browser";
-import {motion} from "framer-motion";
 import {Mail, MapPin, Phone, Send, Loader2, CheckCircle2, Sparkles, ArrowUpRight} from "lucide-react";
 import Section from "@/components/ui/Section";
 import {clsx} from "clsx";
@@ -36,7 +35,7 @@ export default function Contact() {
             });
             setStatus("success");
             reset();
-            setTimeout(() => setStatus("idle"), 5000);
+            setTimeout(() => setStatus((current) => (current === "success" ? "idle" : current)), 5000);
         } catch (error) {
             console.error("EmailJS Error:", error);
             setStatus("error");
@@ -63,7 +62,7 @@ export default function Contact() {
         return (
             <>
                 <Send size={15} />
-                <span>Send Message</span>
+                <span>{status === "error" ? "Try Again" : "Send Message"}</span>
             </>
         );
     };
@@ -71,48 +70,26 @@ export default function Contact() {
     return (
         <Section
             id="contact"
-            className="py-28 sm:py-36 relative overflow-hidden border-t border-stone-200/80 dark:border-stone-800/80"
+            className="py-28 sm:py-36 relative overflow-clip border-t border-stone-200/80 dark:border-stone-800/80"
         >
             <div className="max-w-5xl mx-auto px-6 relative z-10">
                 {/* Header */}
                 <div className="mb-14 text-center sm:text-left">
-                    <motion.div
-                        initial={{opacity: 0, y: 12}}
-                        whileInView={{opacity: 1, y: 0}}
-                        viewport={{once: true}}
-                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-stone-100 dark:bg-[#1c1917] border border-stone-200/80 dark:border-stone-800/80 text-stone-600 dark:text-stone-400 text-xs font-mono font-medium uppercase tracking-wider mb-4"
-                    >
+                    <div className="reveal inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-stone-100 dark:bg-[#1c1917] border border-stone-200/80 dark:border-stone-800/80 text-stone-600 dark:text-stone-400 text-xs font-mono font-medium uppercase tracking-wider mb-4">
                         <Sparkles size={13} className="text-indigo-500" />
                         <span>Contact</span>
-                    </motion.div>
-                    <motion.h2
-                        initial={{opacity: 0, y: 16}}
-                        whileInView={{opacity: 1, y: 0}}
-                        viewport={{once: true}}
-                        className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stone-900 dark:text-[#fafaf9]"
-                    >
+                    </div>
+                    <h2 className="reveal font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stone-900 dark:text-[#fafaf9]">
                         Let&apos;s build together.
-                    </motion.h2>
-                    <motion.p
-                        initial={{opacity: 0, y: 16}}
-                        whileInView={{opacity: 1, y: 0}}
-                        viewport={{once: true}}
-                        transition={{delay: 0.1}}
-                        className="mt-3 text-base sm:text-lg text-stone-600 dark:text-stone-400 max-w-2xl font-normal leading-relaxed"
-                    >
+                    </h2>
+                    <p className="reveal mt-3 text-base sm:text-lg text-stone-600 dark:text-stone-400 max-w-2xl font-normal leading-relaxed">
                         Whether you have an engineering challenge, research discussion, or technical opportunity — my inbox is always open.
-                    </motion.p>
+                    </p>
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                     {/* Contact Channels (lg:col-span-5) */}
-                    <motion.div
-                        initial={{opacity: 0, x: -16}}
-                        whileInView={{opacity: 1, x: 0}}
-                        viewport={{once: true}}
-                        transition={{duration: 0.4}}
-                        className="lg:col-span-5 space-y-4"
-                    >
+                    <div className="reveal lg:col-span-5 space-y-4">
                         <ContactInfoItem
                             icon={<Mail size={18} />}
                             label="Primary Email"
@@ -132,16 +109,10 @@ export default function Contact() {
                             value="+91 7014524673"
                             href="tel:+917014524673"
                         />
-                    </motion.div>
+                    </div>
 
                     {/* Clean Form Card (lg:col-span-7) */}
-                    <motion.div
-                        initial={{opacity: 0, x: 16}}
-                        whileInView={{opacity: 1, x: 0}}
-                        viewport={{once: true}}
-                        transition={{duration: 0.4}}
-                        className="lg:col-span-7"
-                    >
+                    <div className="reveal lg:col-span-7">
                         <div className="p-6 sm:p-8 rounded-3xl bg-stone-100/70 dark:bg-[#1c1917]/80 backdrop-blur-xl border border-stone-200/80 dark:border-stone-800/80 shadow-xs">
                             <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -248,9 +219,20 @@ export default function Contact() {
                                 >
                                     {renderSubmitContent()}
                                 </button>
+
+                                <p role="alert" className="text-rose-600 dark:text-rose-400 text-sm text-center empty:hidden">
+                                    {status === "error" && (
+                                        <>
+                                            Your message couldn&apos;t be sent. Please try again, or email me at{" "}
+                                            <a href="mailto:shubhamxgupta1@gmail.com" className="underline">
+                                                shubhamxgupta1@gmail.com
+                                            </a>.
+                                        </>
+                                    )}
+                                </p>
                             </form>
                         </div>
-                    </motion.div>
+                    </div>
                 </div>
             </div>
         </Section>

@@ -8,7 +8,7 @@ import SpotlightCursor from "@/components/ui/SpotlightCursor";
 import {Dock} from "@/components/ui/Dock";
 import {MobileMenu} from "@/components/ui/MobileMenu";
 import {ThemeProvider} from "@/components/theme/ThemeProvider";
-import Script from "next/script";
+import {pageMetadata, SITE_URL} from "@/lib/metadata";
 import "./globals.css";
 import React from "react";
 
@@ -30,23 +30,18 @@ const monoFont = JetBrains_Mono({
     weight: ["400", "500"],
 });
 
+const title = "Shubham Gupta — Software Engineer & ML Systems Builder";
+
 export const metadata: Metadata = {
-    title: "Shubham Gupta — Software Engineer & ML Systems Builder",
-    description:
-        "Personal portfolio of Shubham Gupta — Software Engineer building intelligent systems at the intersection of Machine Learning, distributed scale, and real-time platforms.",
-    metadataBase: new URL("https://shubhamxgupta.github.io"),
-    robots: {
-        index: true,
-        follow: true,
-    },
-    openGraph: {
-        title: "Shubham Gupta — Software Engineer & ML Systems Builder",
+    ...pageMetadata({
+        title,
         description:
-            "Software Engineer building intelligent systems at the intersection of Machine Learning, distributed scale, and real-time platforms.",
-        type: "website",
-        url: "https://shubhamxgupta.github.io",
-        siteName: "Shubham Gupta",
-    },
+            "Personal portfolio of Shubham Gupta — Software Engineer building intelligent systems at the intersection of Machine Learning, distributed scale, and real-time platforms.",
+        path: "/",
+    }),
+    title: {default: title, template: "%s | Shubham Gupta"},
+    alternates: null,
+    metadataBase: new URL(SITE_URL),
 };
 
 export default function RootLayout({
@@ -55,7 +50,7 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="en" className="scroll-smooth" suppressHydrationWarning>
+        <html lang="en" data-scroll-behavior="smooth" className="scroll-smooth" suppressHydrationWarning>
         <head>
             <link
                 rel="apple-touch-icon"
@@ -85,15 +80,14 @@ export default function RootLayout({
             enableSystem={false}
             disableTransitionOnChange={false}
         >
-            <Script
-                id="json-ld"
+            <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{
                     __html: JSON.stringify({
                         "@context": "https://schema.org",
                         "@type": "Person",
                         name: "Shubham Gupta",
-                        url: "https://shubhamxgupta.github.io",
+                        url: SITE_URL,
                         jobTitle: "Software Engineer",
                         sameAs: [
                             "https://github.com/ShubhamxGupta",
@@ -107,7 +101,7 @@ export default function RootLayout({
                             "Distributed Systems",
                             "Software Engineering",
                         ],
-                    }),
+                    }).replace(/</g, "\\u003c"),
                 }}
             />
             <div className="hidden md:block">

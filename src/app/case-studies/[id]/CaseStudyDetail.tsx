@@ -1,5 +1,3 @@
-"use client";
-
 import Section from "@/components/ui/Section";
 import type {CaseStudy} from "@/data/caseStudies";
 import {
@@ -12,9 +10,8 @@ import {
     AlertTriangle,
 } from "lucide-react";
 import Link from "next/link";
-import {motion} from "framer-motion";
 
-export default function CaseStudyDetailClient({study}: { study: CaseStudy }) {
+export default function CaseStudyDetail({study}: { study: CaseStudy }) {
     return (
         <article className="pt-24 pb-28 min-h-screen">
             {/* Header */}
@@ -29,30 +26,16 @@ export default function CaseStudyDetailClient({study}: { study: CaseStudy }) {
                             <span>Back to Architecture Specs</span>
                         </Link>
 
-                        <motion.div
-                            initial={{opacity: 0, y: 10}}
-                            animate={{opacity: 1, y: 0}}
-                            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-stone-100 dark:bg-[#1c1917] border border-stone-200/80 dark:border-stone-800/80 text-indigo-600 dark:text-indigo-400 text-xs font-mono font-medium uppercase tracking-wider mb-4"
-                        >
+                        <div className="fade-up inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-stone-100 dark:bg-[#1c1917] border border-stone-200/80 dark:border-stone-800/80 text-indigo-600 dark:text-indigo-400 text-xs font-mono font-medium uppercase tracking-wider mb-4">
                             <Cpu size={13} />
                             <span>Technical Spec</span>
-                        </motion.div>
+                        </div>
 
-                        <motion.h1
-                            initial={{opacity: 0, y: 10}}
-                            animate={{opacity: 1, y: 0}}
-                            transition={{delay: 0.1}}
-                            className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-stone-900 dark:text-[#fafaf9] mb-8 leading-tight tracking-tight"
-                        >
+                        <h1 className="fade-up [animation-delay:100ms] font-display text-3xl sm:text-4xl md:text-5xl font-bold text-stone-900 dark:text-[#fafaf9] mb-8 leading-tight tracking-tight">
                             {study.title}
-                        </motion.h1>
+                        </h1>
 
-                        <motion.div
-                            initial={{opacity: 0, y: 10}}
-                            animate={{opacity: 1, y: 0}}
-                            transition={{delay: 0.2}}
-                            className="grid grid-cols-2 md:grid-cols-4 gap-4 p-6 bg-stone-100/70 dark:bg-[#1c1917]/70 rounded-2xl border border-stone-200/80 dark:border-stone-800/80 text-xs font-mono"
-                        >
+                        <div className="fade-up [animation-delay:200ms] grid grid-cols-2 md:grid-cols-4 gap-4 p-6 bg-stone-100/70 dark:bg-[#1c1917]/70 rounded-2xl border border-stone-200/80 dark:border-stone-800/80 text-xs font-mono">
                             <div className="flex flex-col">
                                 <span className="text-[11px] uppercase tracking-wider text-stone-400 mb-1">
                                     Role
@@ -84,7 +67,7 @@ export default function CaseStudyDetailClient({study}: { study: CaseStudy }) {
                                     ))}
                                 </div>
                             </div>
-                        </motion.div>
+                        </div>
                     </div>
                 </Section>
             </div>

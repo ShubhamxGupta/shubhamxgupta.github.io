@@ -1,6 +1,3 @@
-"use client";
-
-import {motion} from "framer-motion";
 import data from "@/data/leetcode.json";
 import {ExternalLink, Flame, Trophy, Award, CheckCircle2} from "lucide-react";
 
@@ -79,16 +76,14 @@ export function LeetCodeCard() {
                                     fill="transparent"
                                 />
                                 {/* Progress Ring */}
-                                <motion.circle
+                                <circle
                                     cx="60"
                                     cy="60"
                                     r={radius}
                                     className="stroke-[#FFA116]"
                                     strokeWidth="8"
                                     strokeDasharray={circumference}
-                                    initial={{strokeDashoffset: circumference}}
-                                    animate={{strokeDashoffset}}
-                                    transition={{duration: 1.2, ease: "easeOut"}}
+                                    strokeDashoffset={strokeDashoffset}
                                     strokeLinecap="round"
                                     fill="transparent"
                                 />
@@ -123,10 +118,8 @@ export function LeetCodeCard() {
                 </span>
                             </div>
                             <div className="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
-                                <motion.div
-                                    initial={{width: 0}}
-                                    animate={{width: `${easyPct}%`}}
-                                    transition={{duration: 1, delay: 0.2}}
+                                <div
+                                    style={{width: `${easyPct}%`}}
                                     className="h-full bg-teal-500 rounded-full"
                                 />
                             </div>
@@ -142,10 +135,8 @@ export function LeetCodeCard() {
                 </span>
                             </div>
                             <div className="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
-                                <motion.div
-                                    initial={{width: 0}}
-                                    animate={{width: `${medPct}%`}}
-                                    transition={{duration: 1, delay: 0.3}}
+                                <div
+                                    style={{width: `${medPct}%`}}
                                     className="h-full bg-amber-500 rounded-full"
                                 />
                             </div>
@@ -161,10 +152,8 @@ export function LeetCodeCard() {
                 </span>
                             </div>
                             <div className="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
-                                <motion.div
-                                    initial={{width: 0}}
-                                    animate={{width: `${hardPct}%`}}
-                                    transition={{duration: 1, delay: 0.4}}
+                                <div
+                                    style={{width: `${hardPct}%`}}
                                     className="h-full bg-rose-500 rounded-full"
                                 />
                             </div>

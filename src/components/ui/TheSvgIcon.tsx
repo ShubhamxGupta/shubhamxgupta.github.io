@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import python from "@thesvg/icons/python";
 import pytorch from "@thesvg/icons/pytorch";

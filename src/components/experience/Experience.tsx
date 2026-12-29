@@ -19,37 +19,21 @@ export default function Experience() {
     return (
         <Section
             id="resume"
-            className="py-28 sm:py-36 relative overflow-hidden border-t border-stone-200/80 dark:border-stone-800/80"
+            className="py-28 sm:py-36 relative overflow-clip border-t border-stone-200/80 dark:border-stone-800/80"
         >
             <div className="max-w-4xl mx-auto px-6 relative z-10">
                 {/* Header */}
                 <div className="mb-14 text-center sm:text-left">
-                    <motion.div
-                        initial={{opacity: 0, y: 12}}
-                        whileInView={{opacity: 1, y: 0}}
-                        viewport={{once: true}}
-                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-stone-100 dark:bg-[#1c1917] border border-stone-200/80 dark:border-stone-800/80 text-stone-600 dark:text-stone-400 text-xs font-mono font-medium uppercase tracking-wider mb-4"
-                    >
+                    <div className="reveal inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-stone-100 dark:bg-[#1c1917] border border-stone-200/80 dark:border-stone-800/80 text-stone-600 dark:text-stone-400 text-xs font-mono font-medium uppercase tracking-wider mb-4">
                         <Sparkles size={13} className="text-indigo-500" />
                         <span>Track Record</span>
-                    </motion.div>
-                    <motion.h2
-                        initial={{opacity: 0, y: 16}}
-                        whileInView={{opacity: 1, y: 0}}
-                        viewport={{once: true}}
-                        className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stone-900 dark:text-[#fafaf9]"
-                    >
+                    </div>
+                    <h2 className="reveal font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stone-900 dark:text-[#fafaf9]">
                         Experience &amp; Education
-                    </motion.h2>
-                    <motion.p
-                        initial={{opacity: 0, y: 16}}
-                        whileInView={{opacity: 1, y: 0}}
-                        viewport={{once: true}}
-                        transition={{delay: 0.1}}
-                        className="mt-3 text-base sm:text-lg text-stone-600 dark:text-stone-400 max-w-2xl font-normal leading-relaxed"
-                    >
+                    </h2>
+                    <p className="reveal mt-3 text-base sm:text-lg text-stone-600 dark:text-stone-400 max-w-2xl font-normal leading-relaxed">
                         A history of production system engineering, research leadership, and academic depth.
-                    </motion.p>
+                    </p>
                 </div>
 
                 {/* Filter Tabs */}
@@ -111,7 +95,7 @@ export default function Experience() {
 
                 {/* Timeline Stack */}
                 <div className="relative border-l-2 border-stone-200 dark:border-stone-800 ml-4 sm:ml-7 space-y-8">
-                    <AnimatePresence>
+                    <AnimatePresence initial={false}>
                         {filteredItems.map((item: ExperienceItem, index: number) => (
                             <motion.div
                                 key={item.id}

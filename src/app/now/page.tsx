@@ -1,8 +1,12 @@
-"use client";
-
+import {pageMetadata} from "@/lib/metadata";
 import Section from "@/components/ui/Section";
-import {motion} from "framer-motion";
 import {Hammer, BookOpen, Target, Zap, MapPin, Sparkles, Clock} from "lucide-react";
+
+export const metadata = pageMetadata({
+    title: "Now",
+    description: "What Shubham Gupta is focused on, building and learning right now.",
+    path: "/now",
+});
 
 export default function NowPage() {
     return (
@@ -16,28 +20,15 @@ export default function NowPage() {
                                 <Sparkles size={13} className="text-indigo-500" />
                                 <span>Status &amp; Trajectory</span>
                             </div>
-                            <motion.h1
-                                initial={{opacity: 0, y: 10}}
-                                animate={{opacity: 1, y: 0}}
-                                className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-stone-900 dark:text-[#fafaf9] mb-2"
-                            >
+                            <h1 className="fade-up font-display text-4xl sm:text-5xl font-bold tracking-tight text-stone-900 dark:text-[#fafaf9] mb-2">
                                 /now
-                            </motion.h1>
-                            <motion.p
-                                initial={{opacity: 0, y: 10}}
-                                animate={{opacity: 1, y: 0}}
-                                transition={{delay: 0.1}}
-                                className="text-base text-stone-500 dark:text-stone-400"
-                            >
+                            </h1>
+                            <p className="fade-up [animation-delay:100ms] text-base text-stone-500 dark:text-stone-400">
                                 A living snapshot of my current engineering focus and explorations.
-                            </motion.p>
+                            </p>
                         </div>
 
-                        <motion.div
-                            initial={{opacity: 0, x: 20}}
-                            animate={{opacity: 1, x: 0}}
-                            className="text-left sm:text-right"
-                        >
+                        <div className="fade-up text-left sm:text-right">
                             <div className="flex items-center gap-2 text-sm font-semibold text-stone-800 dark:text-stone-200 sm:justify-end">
                                 <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
                                 <span>Active &amp; Engineering</span>
@@ -45,18 +36,13 @@ export default function NowPage() {
                             <div className="flex items-center gap-1.5 text-xs font-mono text-stone-400 mt-1 sm:justify-end">
                                 <MapPin size={12} /> Jaipur / Bangalore, India
                             </div>
-                        </motion.div>
+                        </div>
                     </div>
 
                     {/* Bento Grid Layout */}
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                         {/* Main Focus Card - Spans 2 cols */}
-                        <motion.div
-                            initial={{opacity: 0, y: 20}}
-                            animate={{opacity: 1, y: 0}}
-                            transition={{delay: 0.15}}
-                            className="md:col-span-2 bg-stone-100/70 dark:bg-[#1c1917]/80 p-7 sm:p-8 rounded-3xl border border-stone-200/80 dark:border-stone-800/80 shadow-xs"
-                        >
+                        <div className="fade-up [animation-delay:150ms] md:col-span-2 bg-stone-100/70 dark:bg-[#1c1917]/80 p-7 sm:p-8 rounded-3xl border border-stone-200/80 dark:border-stone-800/80 shadow-xs">
                             <h2 className="flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-amber-500 mb-4">
                                 <Zap size={15} /> Primary Focus
                             </h2>
@@ -67,15 +53,10 @@ export default function NowPage() {
                                 </strong>
                                 , specifically designing deterministic interfaces, low-latency speculative inference pipelines, and distributed observability platforms.
                             </p>
-                        </motion.div>
+                        </div>
 
                         {/* Building Card */}
-                        <motion.div
-                            initial={{opacity: 0, y: 20}}
-                            animate={{opacity: 1, y: 0}}
-                            transition={{delay: 0.22}}
-                            className="bg-indigo-600 text-white p-7 sm:p-8 rounded-3xl shadow-xl shadow-indigo-600/20 relative overflow-hidden flex flex-col justify-between"
-                        >
+                        <div className="fade-up [animation-delay:220ms] bg-indigo-600 text-white p-7 sm:p-8 rounded-3xl shadow-xl shadow-indigo-600/20 relative overflow-hidden flex flex-col justify-between">
                             <div>
                                 <h2 className="flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-indigo-200 mb-5">
                                     <Hammer size={15} /> Active Builds
@@ -94,15 +75,10 @@ export default function NowPage() {
                             <div className="mt-6 pt-4 border-t border-indigo-500/50 text-xs font-mono text-indigo-200">
                                 Production &amp; Open Source
                             </div>
-                        </motion.div>
+                        </div>
 
                         {/* Learning Card */}
-                        <motion.div
-                            initial={{opacity: 0, y: 20}}
-                            animate={{opacity: 1, y: 0}}
-                            transition={{delay: 0.3}}
-                            className="bg-stone-100/70 dark:bg-[#1c1917]/80 p-7 sm:p-8 rounded-3xl border border-stone-200/80 dark:border-stone-800/80 shadow-xs"
-                        >
+                        <div className="fade-up [animation-delay:300ms] bg-stone-100/70 dark:bg-[#1c1917]/80 p-7 sm:p-8 rounded-3xl border border-stone-200/80 dark:border-stone-800/80 shadow-xs">
                             <h2 className="flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-emerald-500 mb-5">
                                 <BookOpen size={15} /> Exploration Stack
                             </h2>
@@ -120,15 +96,10 @@ export default function NowPage() {
                                     <span className="text-[11px] font-mono text-stone-500 bg-stone-200/60 dark:bg-stone-800/80 px-2 py-0.5 rounded">Raft &amp; DDIA</span>
                                 </li>
                             </ul>
-                        </motion.div>
+                        </div>
 
                         {/* Current Targets Card - Spans 2 cols */}
-                        <motion.div
-                            initial={{opacity: 0, y: 20}}
-                            animate={{opacity: 1, y: 0}}
-                            transition={{delay: 0.38}}
-                            className="md:col-span-2 bg-stone-100/70 dark:bg-[#1c1917]/80 p-7 sm:p-8 rounded-3xl border border-stone-200/80 dark:border-stone-800/80 shadow-xs"
-                        >
+                        <div className="fade-up [animation-delay:380ms] md:col-span-2 bg-stone-100/70 dark:bg-[#1c1917]/80 p-7 sm:p-8 rounded-3xl border border-stone-200/80 dark:border-stone-800/80 shadow-xs">
                             <h2 className="flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-purple-500 mb-5">
                                 <Target size={15} /> Active Targets
                             </h2>
@@ -150,7 +121,7 @@ export default function NowPage() {
                                     </span>
                                 </div>
                             </div>
-                        </motion.div>
+                        </div>
                     </div>
 
                     {/* Timestamp */}

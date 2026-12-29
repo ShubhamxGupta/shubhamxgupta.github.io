@@ -1,37 +1,8 @@
-"use client";
-
-import {useEffect, useState} from "react";
-import {motion} from "framer-motion";
 import {ArrowRight, FileText, Award, Code2, Cpu} from "lucide-react";
 import Link from "next/link";
+import {AnimatedCounter} from "@/components/ui/AnimatedCounter";
 import {Magnetic} from "@/components/ui/Magnetic";
 import leetcode from "@/data/leetcode.json";
-
-function AnimatedCounter({value, suffix = ""}: {value: number; suffix?: string}) {
-    const [count, setCount] = useState(0);
-
-    useEffect(() => {
-        let startTime: number;
-        const duration = 1600;
-        const step = (timestamp: number) => {
-            if (!startTime) startTime = timestamp;
-            const progress = Math.min((timestamp - startTime) / duration, 1);
-            const easeOut = 1 - Math.pow(1 - progress, 3);
-            setCount(Math.floor(easeOut * value));
-            if (progress < 1) {
-                requestAnimationFrame(step);
-            }
-        };
-        const handle = requestAnimationFrame(step);
-        return () => cancelAnimationFrame(handle);
-    }, [value]);
-
-    return (
-        <span className="tabular-nums font-bold tracking-tight">
-            {count.toLocaleString()}{suffix}
-        </span>
-    );
-}
 
 export default function Hero() {
     return (
@@ -50,49 +21,29 @@ export default function Hero() {
 
             <div className="container max-w-4xl mx-auto px-6 relative z-10 flex flex-col items-center text-center">
                 {/* Live Status Pill */}
-                <motion.div
-                    initial={{opacity: 0, y: 12}}
-                    animate={{opacity: 1, y: 0}}
-                    transition={{duration: 0.4, ease: [0.23, 1, 0.32, 1]}}
-                    className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-stone-100/90 dark:bg-[#1c1917]/90 border border-stone-200/80 dark:border-stone-800/80 text-stone-700 dark:text-stone-300 text-xs font-medium mb-8 shadow-xs"
-                >
+                <div className="fade-up inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-stone-100/90 dark:bg-[#1c1917]/90 border border-stone-200/80 dark:border-stone-800/80 text-stone-700 dark:text-stone-300 text-xs font-medium mb-8 shadow-xs">
                     <span className="relative flex h-2 w-2">
                         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                         <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                     </span>
                     <span>Incoming Software Engineer @ <strong className="text-stone-900 dark:text-stone-100 font-semibold">Walmart Global Tech</strong></span>
-                </motion.div>
+                </div>
 
                 {/* Display Name */}
-                <motion.h1
-                    initial={{opacity: 0, y: 16}}
-                    animate={{opacity: 1, y: 0}}
-                    transition={{duration: 0.5, delay: 0.1, ease: [0.23, 1, 0.32, 1]}}
-                    className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight text-stone-900 dark:text-[#fafaf9] leading-[1.06]"
-                >
+                <h1 className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight text-stone-900 dark:text-[#fafaf9] leading-[1.06]">
                     Shubham Gupta
-                </motion.h1>
+                </h1>
 
                 {/* Tagline / Worldview */}
-                <motion.p
-                    initial={{opacity: 0, y: 16}}
-                    animate={{opacity: 1, y: 0}}
-                    transition={{duration: 0.5, delay: 0.2, ease: [0.23, 1, 0.32, 1]}}
-                    className="mt-6 text-lg sm:text-xl md:text-2xl text-stone-600 dark:text-stone-300 max-w-2xl font-normal leading-relaxed text-balance"
-                >
+                <p className="fade-up [animation-delay:200ms] mt-6 text-lg sm:text-xl md:text-2xl text-stone-600 dark:text-stone-300 max-w-2xl font-normal leading-relaxed text-balance">
                     Software Engineer building intelligent systems at the intersection of{" "}
                     <span className="text-stone-900 dark:text-stone-100 font-semibold">Machine Learning</span>{" "}
                     &amp;{" "}
                     <span className="text-stone-900 dark:text-stone-100 font-semibold">distributed scale</span>.
-                </motion.p>
+                </p>
 
                 {/* Primary Action Buttons */}
-                <motion.div
-                    initial={{opacity: 0, y: 16}}
-                    animate={{opacity: 1, y: 0}}
-                    transition={{duration: 0.5, delay: 0.28, ease: [0.23, 1, 0.32, 1]}}
-                    className="mt-8 flex flex-wrap items-center justify-center gap-3"
-                >
+                <div className="fade-up [animation-delay:280ms] mt-8 flex flex-wrap items-center justify-center gap-3">
                     <Magnetic strength={0.15}>
                         <Link
                             href="/#projects"
@@ -162,15 +113,10 @@ export default function Hero() {
                             </a>
                         </Magnetic>
                     </div>
-                </motion.div>
+                </div>
 
                 {/* High-Impact Proof Points (Bento Row) */}
-                <motion.div
-                    initial={{opacity: 0, y: 20}}
-                    animate={{opacity: 1, y: 0}}
-                    transition={{duration: 0.6, delay: 0.38, ease: [0.23, 1, 0.32, 1]}}
-                    className="mt-14 w-full grid grid-cols-1 sm:grid-cols-3 gap-3.5"
-                >
+                <div className="fade-up [animation-delay:380ms] mt-14 w-full grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                     <div className="p-5 rounded-2xl bg-stone-100/60 dark:bg-[#1c1917]/60 backdrop-blur-xl border border-stone-200/80 dark:border-stone-800/80 flex flex-col items-center justify-center text-center group hover:border-indigo-500/40 transition-colors">
                         <div className="flex items-center gap-1.5 text-xs font-mono font-medium text-amber-500 mb-1">
                             <Award size={14} />
@@ -209,7 +155,7 @@ export default function Hero() {
                             Real-time Observability &amp; AST Tools
                         </p>
                     </div>
-                </motion.div>
+                </div>
             </div>
         </section>
     );

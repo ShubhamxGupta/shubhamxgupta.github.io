@@ -171,4 +171,33 @@ p {
     animation: signature-cursor-blink 1.05s infinite;
 }
 
+/* Entrance animations. CSS only, so content is visible without JavaScript. */
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+}
 
+@layer components {
+    @media (prefers-reduced-motion: no-preference) {
+        .fade-up {
+            animation: fade-up 0.5s cubic-bezier(0.23, 1, 0.32, 1) both;
+        }
+
+        /* Scroll-driven: ancestors must use overflow-clip, not overflow-hidden */
+        @supports (animation-timeline: view()) {
+            .reveal {
+                animation: fade-up linear both;
+                animation-timeline: view();
+                animation-range: entry 0% entry 60%;
+            }
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto !important;
+    }
+}

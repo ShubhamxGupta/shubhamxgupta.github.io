@@ -1,8 +1,8 @@
-"use client";
-
-import {motion} from "framer-motion";
+import type {Metadata} from "next";
 import Link from "next/link";
 import {ArrowLeft, Home, Terminal as TerminalIcon} from "lucide-react";
+
+export const metadata: Metadata = {title: "Page not found"};
 
 export default function NotFound() {
     return (
@@ -12,35 +12,20 @@ export default function NotFound() {
 
             <div className="relative z-10 max-w-lg w-full text-center flex flex-col items-center">
                 {/* Status Pill */}
-                <motion.div
-                    initial={{opacity: 0, y: -15}}
-                    animate={{opacity: 1, y: 0}}
-                    transition={{duration: 0.4}}
-                    className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-stone-100 dark:bg-[#1c1917] border border-stone-200/80 dark:border-stone-800/80 mb-6 shadow-xs"
-                >
+                <div className="fade-up inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-stone-100 dark:bg-[#1c1917] border border-stone-200/80 dark:border-stone-800/80 mb-6 shadow-xs">
                     <span className="w-2 h-2 rounded-full bg-indigo-500" />
                     <span className="text-xs font-mono font-medium text-indigo-600 dark:text-indigo-400 tracking-wider uppercase">
                         Error 404 &bull; Not Found
                     </span>
-                </motion.div>
+                </div>
 
                 {/* 404 Text */}
-                <motion.h1
-                    initial={{opacity: 0, scale: 0.9}}
-                    animate={{opacity: 1, scale: 1}}
-                    transition={{duration: 0.5, delay: 0.1}}
-                    className="font-display text-8xl sm:text-9xl font-black tracking-tighter text-stone-900 dark:text-[#fafaf9] select-none mb-2"
-                >
+                <h1 className="fade-up [animation-delay:100ms] font-display text-8xl sm:text-9xl font-black tracking-tighter text-stone-900 dark:text-[#fafaf9] select-none mb-2">
                     404
-                </motion.h1>
+                </h1>
 
                 {/* Card */}
-                <motion.div
-                    initial={{opacity: 0, y: 20}}
-                    animate={{opacity: 1, y: 0}}
-                    transition={{duration: 0.5, delay: 0.2}}
-                    className="p-8 rounded-3xl bg-stone-100/80 dark:bg-[#1c1917]/80 backdrop-blur-xl border border-stone-200/80 dark:border-stone-800/80 shadow-xl w-full text-center"
-                >
+                <div className="fade-up [animation-delay:200ms] p-8 rounded-3xl bg-stone-100/80 dark:bg-[#1c1917]/80 backdrop-blur-xl border border-stone-200/80 dark:border-stone-800/80 shadow-xl w-full text-center">
                     <h2 className="font-display text-xl sm:text-2xl font-bold text-stone-900 dark:text-[#fafaf9] mb-2">
                         Page Not Found
                     </h2>
@@ -75,7 +60,7 @@ export default function NotFound() {
                         </kbd>
                         <span>for Global Menu</span>
                     </div>
-                </motion.div>
+                </div>
             </div>
         </div>
     );

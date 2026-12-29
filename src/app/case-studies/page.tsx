@@ -1,52 +1,40 @@
-"use client";
-
 import Section from "@/components/ui/Section";
+import {pageMetadata} from "@/lib/metadata";
 import {caseStudies} from "@/data/caseStudies";
-import {motion} from "framer-motion";
 import {ArrowRight, Box, Cpu} from "lucide-react";
 import Link from "next/link";
+
+export const metadata = pageMetadata({
+    title: "Case Studies",
+    description: "Technical breakdowns of complex systems, AST transformation pipelines, and high-throughput software architectures.",
+    path: "/case-studies",
+});
 
 export default function CaseStudiesPage() {
     return (
         <div className="pt-28 pb-28 min-h-screen">
             <Section className="mb-14">
                 <div className="max-w-5xl mx-auto px-6">
-                    <motion.div
-                        initial={{opacity: 0, y: 10}}
-                        animate={{opacity: 1, y: 0}}
-                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-stone-100 dark:bg-[#1c1917] border border-stone-200/80 dark:border-stone-800/80 text-stone-600 dark:text-stone-400 text-xs font-mono font-medium uppercase tracking-wider mb-4"
-                    >
+                    <div className="fade-up inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-stone-100 dark:bg-[#1c1917] border border-stone-200/80 dark:border-stone-800/80 text-stone-600 dark:text-stone-400 text-xs font-mono font-medium uppercase tracking-wider mb-4">
                         <Cpu size={13} className="text-indigo-500" />
                         <span>Engineering Specs</span>
-                    </motion.div>
-                    <motion.h1
-                        initial={{opacity: 0, y: 10}}
-                        animate={{opacity: 1, y: 0}}
-                        transition={{delay: 0.1}}
-                        className="font-display text-4xl sm:text-5xl md:text-6xl font-bold text-stone-900 dark:text-[#fafaf9] mb-4 tracking-tight"
-                    >
+                    </div>
+                    <h1 className="fade-up [animation-delay:100ms] font-display text-4xl sm:text-5xl md:text-6xl font-bold text-stone-900 dark:text-[#fafaf9] mb-4 tracking-tight">
                         System Architectures
-                    </motion.h1>
-                    <motion.p
-                        initial={{opacity: 0, y: 10}}
-                        animate={{opacity: 1, y: 0}}
-                        transition={{delay: 0.2}}
-                        className="text-base sm:text-lg text-stone-600 dark:text-stone-400 max-w-2xl leading-relaxed"
-                    >
+                    </h1>
+                    <p className="fade-up [animation-delay:200ms] text-base sm:text-lg text-stone-600 dark:text-stone-400 max-w-2xl leading-relaxed">
                         Technical breakdowns of complex systems, AST transformation pipelines, and high-throughput software architectures.
-                    </motion.p>
+                    </p>
                 </div>
             </Section>
 
             <Section>
                 <div className="max-w-5xl mx-auto px-6 grid md:grid-cols-2 gap-6">
                     {caseStudies.map((study, index) => (
-                        <motion.div
+                        <div
                             key={study.id}
-                            initial={{opacity: 0, y: 20}}
-                            animate={{opacity: 1, y: 0}}
-                            transition={{delay: 0.2 + index * 0.1}}
-                            className="group flex flex-col bg-stone-100/70 dark:bg-[#1c1917]/80 rounded-3xl border border-stone-200/80 dark:border-stone-800/80 hover:border-indigo-500/40 dark:hover:border-indigo-500/40 transition-all shadow-xs hover:shadow-xl hover:-translate-y-1 overflow-hidden"
+                            className="fade-up group flex flex-col bg-stone-100/70 dark:bg-[#1c1917]/80 rounded-3xl border border-stone-200/80 dark:border-stone-800/80 hover:border-indigo-500/40 dark:hover:border-indigo-500/40 transition-all shadow-xs hover:shadow-xl hover:-translate-y-1 overflow-hidden"
+                            style={{animationDelay: `${0.2 + index * 0.1}s`}}
                         >
                             <div className="p-7 sm:p-8 flex-1 flex flex-col">
                                 <div className="flex items-center justify-between mb-5">
@@ -93,7 +81,7 @@ export default function CaseStudiesPage() {
                                     </Link>
                                 </div>
                             </div>
-                        </motion.div>
+                        </div>
                     ))}
                 </div>
             </Section>

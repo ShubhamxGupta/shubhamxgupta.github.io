@@ -1,15 +1,13 @@
 "use client";
 
 import {motion, useScroll, useTransform} from "framer-motion";
-import React from "react";
+import {useRef} from "react";
 
-export function TubeLight({
-                              sectionRef,
-                          }: Readonly<{
-    sectionRef: React.RefObject<HTMLElement | null>;
-}>) {
+/** Fills its positioned parent, so scroll progress follows the parent section. */
+export function TubeLight() {
+    const ref = useRef<HTMLDivElement>(null);
     const {scrollYProgress} = useScroll({
-        target: sectionRef,
+        target: ref,
         offset: ["start end", "end start"],
     });
 
@@ -17,7 +15,7 @@ export function TubeLight({
     const scaleX = useTransform(scrollYProgress, [0, 0.5, 1], [0.05, 2.2, 0.05]);
 
     return (
-        <div className="absolute top-0 left-0 w-full flex justify-center pointer-events-none z-20 overflow-visible">
+        <div ref={ref} className="absolute inset-0 flex justify-center items-start pointer-events-none z-20 overflow-visible">
             <motion.div
                 style={{opacity, scaleX}}
                 className="relative w-1/4 md:w-1/5 h-1.5"
