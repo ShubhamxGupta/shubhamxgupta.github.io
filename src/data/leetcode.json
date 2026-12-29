@@ -1,9 +1,8 @@
 {
   "username": "ShubhamxGupta",
   "profileUrl": "https://leetcode.com/u/ShubhamxGupta/",
-  "updatedAt": "2026-12-29T05:39:28.273Z",
+  "updatedAt": "2026-12-29T08:20:16.852Z",
   "ranking": 55696,
-  "reputation": 937,
   "totalSolved": 877,
   "totalQuestions": 4156,
   "acceptanceRate": 84.8,
@@ -29,27 +28,5 @@
   "calendar": {
     "streak": 59,
     "totalActiveDays": 236
-  },
-  "topBadges": [
-    {
-      "id": "10298744",
-      "displayName": "Knight",
-      "icon": "/static/images/badges/knight.png"
-    },
-    {
-      "id": "10561082",
-      "displayName": "365 Days Badge",
-      "icon": "https://assets.leetcode.com/static_assets/marketing/lg365.png"
-    },
-    {
-      "id": "10667004",
-      "displayName": "200 Days Badge 2026",
-      "icon": "https://assets.leetcode.com/static_assets/others/200_1080_1080.png"
-    },
-    {
-      "id": "10114195",
-      "displayName": "100 Days Badge 2026",
-      "icon": "https://assets.leetcode.com/static_assets/others/100_1080_1080.png"
-    }
-  ]
+  }
 }

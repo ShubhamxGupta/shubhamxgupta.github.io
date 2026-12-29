@@ -14,6 +14,7 @@ import {
     ArrowUpRight
 } from "lucide-react";
 import Link from "next/link";
+import leetcode from "@/data/leetcode.json";
 
 export default function About() {
     const sectionRef = useRef<HTMLElement>(null);
@@ -226,7 +227,7 @@ export default function About() {
                             <div className="p-3.5 rounded-2xl bg-white/60 dark:bg-[#292524]/60 border border-stone-200/60 dark:border-stone-800/60">
                                 <div className="text-xs font-mono font-semibold text-amber-600 dark:text-amber-400">03 / Core Algorithms</div>
                                 <div className="text-sm font-semibold text-stone-800 dark:text-stone-200 mt-1">Competitive Coding</div>
-                                <p className="text-[11px] text-stone-500 dark:text-stone-400 mt-1">1934 Knight, dynamic programming, graph theory</p>
+                                <p className="text-[11px] text-stone-500 dark:text-stone-400 mt-1">{leetcode.contest.rating} {leetcode.contest.badge}, dynamic programming, graph theory</p>
                             </div>
 
                             <div className="p-3.5 rounded-2xl bg-white/60 dark:bg-[#292524]/60 border border-stone-200/60 dark:border-stone-800/60">

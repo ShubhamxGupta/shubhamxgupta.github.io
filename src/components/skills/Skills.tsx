@@ -224,7 +224,7 @@ export default function Skills() {
                                 </h3>
                             </div>
                             <p className="text-sm text-stone-600 dark:text-stone-400">
-                                Live verified performance metrics from competitive programming contests and platforms.
+                                Contest and practice stats from LeetCode, refreshed daily.
                             </p>
                         </div>
                     </div>

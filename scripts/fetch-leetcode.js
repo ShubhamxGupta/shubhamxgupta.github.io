@@ -1,172 +1,95 @@
 /* eslint-disable @typescript-eslint/no-require-imports */
+// Refreshes src/data/leetcode.json before a deploy. On any failure the file is
+// left untouched, so the build falls back to the committed copy.
 const fs = require("node:fs");
 const path = require("node:path");
 
-/**
- * @typedef {Object} QuestionCount
- * @property {string} difficulty
- * @property {number} count
- */
+const USERNAME = "ShubhamxGupta";
+const OUTPUT = path.join(__dirname, "../src/data/leetcode.json");
 
-/**
- * @typedef {Object} SubmissionStat
- * @property {string} difficulty
- * @property {number} [count]
- * @property {number} [submissions]
- */
-
-/**
- * @typedef {Object} MatchedUser
- * @property {string} [username]
- * @property {{ ranking?: number, reputation?: number, starRating?: number }} [profile]
- * @property {{ acSubmissionNum?: SubmissionStat[], totalSubmissionNum?: SubmissionStat[] }} [submitStats]
- * @property {Array<{ id: string, displayName: string, icon: string }>} [badges]
- * @property {{ streak?: number, totalActiveDays?: number }} [userCalendar]
- */
-
-/**
- * @typedef {Object} UserContestRanking
- * @property {number} [attendedContestsCount]
- * @property {number} [rating]
- * @property {number} [globalRanking]
- * @property {number} [totalParticipants]
- * @property {number} [topPercentage]
- * @property {{ name?: string }} [badge]
- */
-
-/**
- * @typedef {Object} GraphQLData
- * @property {QuestionCount[]} [allQuestionsCount]
- * @property {MatchedUser} [matchedUser]
- * @property {UserContestRanking} [userContestRanking]
- */
-
-async function fetchLeetCodeData(username = "ShubhamxGupta") {
-    const query = `
-    query getUserFullProfile($username: String!) {
-      allQuestionsCount {
-        difficulty
-        count
+const QUERY = `
+  query ($username: String!) {
+    allQuestionsCount { difficulty count }
+    matchedUser(username: $username) {
+      profile { ranking }
+      submitStats: submitStatsGlobal {
+        acSubmissionNum { difficulty count submissions }
+        totalSubmissionNum { difficulty submissions }
       }
-      matchedUser(username: $username) {
-        username
-        profile {
-          ranking
-          reputation
-          starRating
-        }
-        submitStats: submitStatsGlobal {
-          acSubmissionNum {
-            difficulty
-            count
-            submissions
-          }
-          totalSubmissionNum {
-            difficulty
-            count
-            submissions
-          }
-        }
-        badges {
-          id
-          displayName
-          icon
-        }
-        userCalendar {
-          streak
-          totalActiveDays
-        }
-      }
-      userContestRanking(username: $username) {
-        attendedContestsCount
-        rating
-        globalRanking
-        totalParticipants
-        topPercentage
-        badge {
-          name
-        }
-      }
+      userCalendar { streak totalActiveDays }
     }
-  `;
-
-    try {
-        const response = await fetch("https://leetcode.com/graphql", {
-            method: "POST", headers: {
-                "Content-Type": "application/json",
-                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-                Referer: `https://leetcode.com/u/${username}/`,
-            }, body: JSON.stringify({query, variables: {username}}),
-        });
-
-        const result = await response.json();
-        /** @type {GraphQLData | undefined} */
-        const data = result?.data;
-        if (!data?.matchedUser) {
-            console.error("Failed to fetch matchedUser data from LeetCode API.");
-            return;
-        }
-
-        const allQuestionsCount = data.allQuestionsCount || [];
-        const matchedUser = data.matchedUser;
-        const userContestRanking = data.userContestRanking;
-
-        const acStats = matchedUser.submitStats?.acSubmissionNum || [];
-        const totalStats = matchedUser.submitStats?.totalSubmissionNum || [];
-
-        const totalQuestionsAll = allQuestionsCount.find((q) => q.difficulty === "All")?.count || 4000;
-        const totalQuestionsEasy = allQuestionsCount.find((q) => q.difficulty === "Easy")?.count || 950;
-        const totalQuestionsMedium = allQuestionsCount.find((q) => q.difficulty === "Medium")?.count || 2100;
-        const totalQuestionsHard = allQuestionsCount.find((q) => q.difficulty === "Hard")?.count || 950;
-
-        const solvedAll = acStats.find((q) => q.difficulty === "All")?.count || 0;
-        const solvedEasy = acStats.find((q) => q.difficulty === "Easy")?.count || 0;
-        const solvedMedium = acStats.find((q) => q.difficulty === "Medium")?.count || 0;
-        const solvedHard = acStats.find((q) => q.difficulty === "Hard")?.count || 0;
-
-        const totalSubmissions = totalStats.find((q) => q.difficulty === "All")?.submissions || 1;
-        const acSubmissions = acStats.find((q) => q.difficulty === "All")?.submissions || solvedAll;
-        const acceptanceRate = ((acSubmissions / totalSubmissions) * 100).toFixed(1,);
-
-        const formattedData = {
-            username,
-            profileUrl: `https://leetcode.com/u/${username}/`,
-            updatedAt: new Date().toISOString(),
-            ranking: matchedUser.profile?.ranking || 0,
-            reputation: matchedUser.profile?.reputation || 0,
-            totalSolved: solvedAll,
-            totalQuestions: totalQuestionsAll,
-            acceptanceRate: Number.parseFloat(acceptanceRate),
-            easy: {
-                solved: solvedEasy, total: totalQuestionsEasy,
-            },
-            medium: {
-                solved: solvedMedium, total: totalQuestionsMedium,
-            },
-            hard: {
-                solved: solvedHard, total: totalQuestionsHard,
-            },
-            contest: {
-                rating: Math.round(userContestRanking?.rating || 1934),
-                globalRanking: userContestRanking?.globalRanking || 32167,
-                topPercentage: userContestRanking?.topPercentage || 3.77,
-                attendedContests: userContestRanking?.attendedContestsCount || 43,
-                badge: userContestRanking?.badge?.name || "Knight",
-            },
-            calendar: {
-                streak: matchedUser.userCalendar?.streak || 59,
-                totalActiveDays: matchedUser.userCalendar?.totalActiveDays || 282,
-            },
-            topBadges: matchedUser.badges?.slice(0, 4) || [],
-        };
-
-        const outputPath = path.join(__dirname, "../src/data/leetcode.json");
-        fs.mkdirSync(path.dirname(outputPath), {recursive: true});
-        fs.writeFileSync(outputPath, JSON.stringify(formattedData, null, 2), "utf8",);
-        console.log("LeetCode data saved successfully to:", outputPath);
-    } catch (error) {
-        console.error("Error fetching LeetCode data:", error);
+    userContestRanking(username: $username) {
+      attendedContestsCount rating globalRanking topPercentage badge { name }
     }
+  }
+`;
+
+/** Maps the API response to our JSON; throws if a required number is missing. */
+function formatStats({allQuestionsCount, matchedUser, userContestRanking: contest}, previous) {
+    const pick = (list, difficulty, key) => {
+        const value = list.find((entry) => entry.difficulty === difficulty)?.[key];
+        if (!Number.isFinite(value)) throw new Error(`LeetCode response has no ${difficulty} ${key}`);
+        return value;
+    };
+    const {acSubmissionNum: accepted, totalSubmissionNum: submitted} = matchedUser.submitStats;
+    const level = (difficulty) => ({
+        solved: pick(accepted, difficulty, "count"),
+        total: pick(allQuestionsCount, difficulty, "count"),
+    });
+    const all = level("All");
+    const submissions = pick(submitted, "All", "submissions");
+
+    return {
+        username: USERNAME,
+        profileUrl: `https://leetcode.com/u/${USERNAME}/`,
+        updatedAt: new Date().toISOString(),
+        ranking: matchedUser.profile.ranking,
+        totalSolved: all.solved,
+        totalQuestions: all.total,
+        acceptanceRate: submissions
+            ? Number(((pick(accepted, "All", "submissions") / submissions) * 100).toFixed(1))
+            : 0,
+        easy: level("Easy"),
+        medium: level("Medium"),
+        hard: level("Hard"),
+        contest: contest
+            ? {
+                rating: Math.round(contest.rating),
+                globalRanking: contest.globalRanking,
+                topPercentage: contest.topPercentage,
+                attendedContests: contest.attendedContestsCount,
+                badge: contest.badge?.name ?? previous.contest.badge,
+            }
+            : previous.contest,
+        calendar: matchedUser.userCalendar ?? previous.calendar,
+    };
 }
 
-void fetchLeetCodeData();
+async function main() {
+    const response = await fetch("https://leetcode.com/graphql", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+            Referer: `https://leetcode.com/u/${USERNAME}/`,
+        },
+        body: JSON.stringify({query: QUERY, variables: {username: USERNAME}}),
+        signal: AbortSignal.timeout(20_000),
+    });
+    if (!response.ok) throw new Error(`LeetCode returned HTTP ${response.status}`);
+    const {data} = await response.json();
+    if (!data?.matchedUser) throw new Error("LeetCode returned no user data");
+
+    const stats = formatStats(data, JSON.parse(fs.readFileSync(OUTPUT, "utf8")));
+    fs.writeFileSync(OUTPUT, JSON.stringify(stats, null, 2) + "\n");
+    console.log(`LeetCode stats saved: ${stats.totalSolved} solved, rating ${stats.contest.rating}`);
+}
+
+if (require.main === module) {
+    main().catch((error) => {
+        console.error("Keeping existing LeetCode stats:", error.message);
+        process.exitCode = 1;
+    });
+}
+
+module.exports = {formatStats};

@@ -9,6 +9,10 @@ on:
   push:
     branches: [ "main" ]
 
+  # Rebuilds once a day so the LeetCode stats stay fresh
+  schedule:
+    - cron: "17 0 * * *"
+
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
@@ -73,6 +77,10 @@ jobs:
             ${{ runner.os }}-nextjs-${{ hashFiles('**/package-lock.json', '**/yarn.lock') }}-
       - name: Install dependencies
         run: ${{ steps.detect-package-manager.outputs.manager }} ${{ steps.detect-package-manager.outputs.command }}
+      - name: Refresh LeetCode stats
+        # If LeetCode is down, deploy with the committed stats instead
+        continue-on-error: true
+        run: node scripts/fetch-leetcode.js
       - name: Build with Next.js
         run: ${{ steps.detect-package-manager.outputs.runner }} next build
       - name: Upload artifact
@@ -91,3 +99,15 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+  # GitHub pauses schedules after 60 days without repo activity; re-enabling
+  # the workflow on each scheduled run is the usual way to avoid that.
+  keepalive:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/nextjs.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}

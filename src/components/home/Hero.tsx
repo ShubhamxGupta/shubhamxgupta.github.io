@@ -5,6 +5,7 @@ import {motion} from "framer-motion";
 import {ArrowRight, FileText, Award, Code2, Cpu} from "lucide-react";
 import Link from "next/link";
 import {Magnetic} from "@/components/ui/Magnetic";
+import leetcode from "@/data/leetcode.json";
 
 function AnimatedCounter({value, suffix = ""}: {value: number; suffix?: string}) {
     const [count, setCount] = useState(0);
@@ -173,13 +174,13 @@ export default function Hero() {
                     <div className="p-5 rounded-2xl bg-stone-100/60 dark:bg-[#1c1917]/60 backdrop-blur-xl border border-stone-200/80 dark:border-stone-800/80 flex flex-col items-center justify-center text-center group hover:border-indigo-500/40 transition-colors">
                         <div className="flex items-center gap-1.5 text-xs font-mono font-medium text-amber-500 mb-1">
                             <Award size={14} />
-                            <span>LeetCode Knight</span>
+                            <span>LeetCode {leetcode.contest.badge}</span>
                         </div>
                         <div className="text-3xl font-extrabold text-stone-900 dark:text-[#fafaf9]">
-                            <AnimatedCounter value={1934} />
+                            <AnimatedCounter value={leetcode.contest.rating} />
                         </div>
                         <p className="text-xs text-stone-500 dark:text-stone-400 mt-1">
-                            Top 3.5% Globally · Contests
+                            Top {leetcode.contest.topPercentage}% Globally · Contests
                         </p>
                     </div>
 
@@ -189,7 +190,7 @@ export default function Hero() {
                             <span>Algorithms</span>
                         </div>
                         <div className="text-3xl font-extrabold text-stone-900 dark:text-[#fafaf9]">
-                            <AnimatedCounter value={700} suffix="+" />
+                            <AnimatedCounter value={leetcode.totalSolved} suffix="+" />
                         </div>
                         <p className="text-xs text-stone-500 dark:text-stone-400 mt-1">
                             Problems Solved Across Platforms

@@ -1,148 +1,10 @@
 "use client";
 
-import {useEffect, useState} from "react";
 import {motion} from "framer-motion";
-import initialData from "@/data/leetcode.json";
+import data from "@/data/leetcode.json";
 import {ExternalLink, Flame, Trophy, Award, CheckCircle2} from "lucide-react";
 
 export function LeetCodeCard() {
-    const [data, setData] = useState(initialData);
-
-    // Background live update if available
-    useEffect(() => {
-        let isMounted = true;
-
-        async function updateLive() {
-            try {
-                const query = `
-          query getUserStats($username: String!) {
-            allQuestionsCount { difficulty count }
-            matchedUser(username: $username) {
-              profile { ranking reputation }
-              submitStats: submitStatsGlobal {
-                acSubmissionNum { difficulty count }
-                totalSubmissionNum { difficulty submissions }
-              }
-              userCalendar { streak totalActiveDays }
-            }
-            userContestRanking(username: $username) {
-              rating globalRanking topPercentage attendedContestsCount badge { name }
-            }
-          }
-        `;
-                const res = await fetch("https://leetcode.com/graphql", {
-                    method: "POST",
-                    headers: {"Content-Type": "application/json"},
-                    body: JSON.stringify({
-                        query,
-                        variables: {username: "ShubhamxGupta"},
-                    }),
-                });
-                const result = await res.json();
-                if (isMounted && result.data?.matchedUser) {
-                    const {allQuestionsCount, matchedUser, userContestRanking} =
-                        result.data;
-                    const acStats = matchedUser.submitStats.acSubmissionNum;
-                    const totalStats = matchedUser.submitStats.totalSubmissionNum;
-
-                    const totalSub =
-                        totalStats.find(
-                            (q: { difficulty: string; submissions: number }) =>
-                                q.difficulty === "All"
-                        )?.submissions || 1;
-                    const acSub =
-                        acStats.find(
-                            (q: { difficulty: string; count: number }) =>
-                                q.difficulty === "All"
-                        )?.count || 0;
-
-                    setData((prev) => ({
-                        ...prev,
-                        ranking: matchedUser.profile.ranking,
-                        totalSolved:
-                            acStats.find(
-                                (q: { difficulty: string; count: number }) =>
-                                    q.difficulty === "All"
-                            )?.count || prev.totalSolved,
-                        totalQuestions:
-                            allQuestionsCount.find(
-                                (q: { difficulty: string; count: number }) =>
-                                    q.difficulty === "All"
-                            )?.count || prev.totalQuestions,
-                        acceptanceRate: Number.parseFloat(((acSub / totalSub) * 100).toFixed(1)),
-                        easy: {
-                            solved:
-                                acStats.find(
-                                    (q: { difficulty: string; count: number }) =>
-                                        q.difficulty === "Easy"
-                                )?.count || prev.easy.solved,
-                            total:
-                                allQuestionsCount.find(
-                                    (q: { difficulty: string; count: number }) =>
-                                        q.difficulty === "Easy"
-                                )?.count || prev.easy.total,
-                        },
-                        medium: {
-                            solved:
-                                acStats.find(
-                                    (q: { difficulty: string; count: number }) =>
-                                        q.difficulty === "Medium"
-                                )?.count || prev.medium.solved,
-                            total:
-                                allQuestionsCount.find(
-                                    (q: { difficulty: string; count: number }) =>
-                                        q.difficulty === "Medium"
-                                )?.count || prev.medium.total,
-                        },
-                        hard: {
-                            solved:
-                                acStats.find(
-                                    (q: { difficulty: string; count: number }) =>
-                                        q.difficulty === "Hard"
-                                )?.count || prev.hard.solved,
-                            total:
-                                allQuestionsCount.find(
-                                    (q: { difficulty: string; count: number }) =>
-                                        q.difficulty === "Hard"
-                                )?.count || prev.hard.total,
-                        },
-                        contest: {
-                            rating: Math.round(
-                                userContestRanking?.rating || prev.contest.rating
-                            ),
-                            globalRanking:
-                                userContestRanking?.globalRanking ||
-                                prev.contest.globalRanking,
-                            topPercentage:
-                                userContestRanking?.topPercentage ||
-                                prev.contest.topPercentage,
-                            attendedContests:
-                                userContestRanking?.attendedContestsCount ||
-                                prev.contest.attendedContests,
-                            badge: userContestRanking?.badge?.name || prev.contest.badge,
-                        },
-                        calendar: {
-                            streak:
-                                matchedUser.userCalendar?.streak || prev.calendar.streak,
-                            totalActiveDays:
-                                matchedUser.userCalendar?.totalActiveDays ||
-                                prev.calendar.totalActiveDays,
-                        },
-                    }));
-                }
-            } catch {
-                // Fallback gracefully to pre-cached data
-            }
-        }
-
-        void updateLive();
-
-        return () => {
-            isMounted = false;
-        };
-    }, []);
-
-    const total = data.totalQuestions || 4055;
     const easyPct = (data.easy.solved / data.easy.total) * 100;
     const medPct = (data.medium.solved / data.medium.total) * 100;
     const hardPct = (data.hard.solved / data.hard.total) * 100;
@@ -150,7 +12,7 @@ export function LeetCodeCard() {
     // SVG Circular Gauge calculation
     const radius = 54;
     const circumference = 2 * Math.PI * radius;
-    const totalSolvedPct = Math.min((data.totalSolved / total) * 100, 100);
+    const totalSolvedPct = Math.min((data.totalSolved / data.totalQuestions) * 100, 100);
     const strokeDashoffset =
         circumference - (totalSolvedPct / 100) * circumference;
 
@@ -179,7 +41,7 @@ export function LeetCodeCard() {
                                 {/* Knight Badge */}
                                 <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-purple-500/10 dark:bg-purple-500/20 text-purple-600 dark:text-purple-300 border border-purple-500/30 shadow-sm">
                   <Trophy size={12} className="text-purple-500" />
-                  Knight ({data.contest.rating})
+                  {data.contest.badge} ({data.contest.rating})
                 </span>
                             </div>
                             <div className="text-xs text-slate-500 dark:text-slate-400 font-mono">
@@ -326,7 +188,7 @@ export function LeetCodeCard() {
                             Global Rank
                         </div>
                         <div className="text-lg font-bold text-slate-900 dark:text-white font-mono mt-0.5">
-                            #{data.ranking.toLocaleString()}
+                            #{data.ranking.toLocaleString("en-US")}
                         </div>
                     </div>
 
