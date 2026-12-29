@@ -3,20 +3,21 @@ const ssid = document.querySelector('.ssid');
 const password = document.querySelector('.password');
 const button = document.querySelector('button');
 
+qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
+
+// The WIFI: format needs these characters backslash-escaped.
+const escapeWifi = (value) => value.replace(/[\\;,:"]/g, '\\$&');
+
 function update() {
-  const wifi = `WIFI:T:WPA;S:${ssid.value};P:${password.value};;`;
-  img.src = `https://api.qrserver.com/v1/create-qr-code/?size=164x164&data=${wifi}`;
+  const qr = qrcode(0, 'M');
+  qr.addData(`WIFI:T:WPA;S:${escapeWifi(ssid.value)};P:${escapeWifi(password.value)};;`);
+  qr.make();
+  img.src = qr.createDataURL(8);
 }
 
-ssid.addEventListener(
-  'keyup',
-  update,
-);
-
-password.addEventListener(
-  'keyup',
-  update,
-);
+ssid.addEventListener('input', update);
+password.addEventListener('input', update);
+update();
 
 button.addEventListener(
   'click',
