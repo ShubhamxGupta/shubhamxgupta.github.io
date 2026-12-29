@@ -5,10 +5,9 @@ export interface Project {
     image: string;
     link: string;
     github?: string;
-    tags?: string[];
-    techStack?: string[];
-    problem?: string;
-    outcome?: string;
+    techStack: string[];
+    problem: string;
+    outcome: string;
 }
 
 export const projectsData: Project[] = [
@@ -16,12 +15,11 @@ export const projectsData: Project[] = [
         id: "giftbound",
         title: "GiftBound",
         description:
-            "A modern Secret Santa event management application designed to simplify holiday gifting circles.",
-        image: "/images/projects/giftbound.png",
+            "A Secret Santa organiser where people join from an emailed link instead of creating an account.",
+        image: "/images/projects/giftbound.webp",
         link: "https://giftbound.vercel.app/",
         github: "https://github.com/ShubhamxGupta/secretsanta",
-        tags: ["Event Management", "Next.js", "Full Stack"],
-        techStack: ["Next.js", "PostgreSQL", "Tailwind CSS"],
+        techStack: ["Next.js", "Supabase", "PostgreSQL", "Tailwind CSS"],
         problem:
             "Organizing Secret Santa events manually is chaotic and lacks privacy.",
         outcome:
@@ -29,57 +27,53 @@ export const projectsData: Project[] = [
     },
     {
         id: "wifi-card",
-        title: "Wifi-Card Generator",
+        title: "WiFi Card Generator",
         description:
-            "A secure, client-side utility for generating WiFi QR codes, eliminating the need to share plain-text passwords.",
-        image: "/images/projects/wifi-card.png",
+            "Turns a network name and password into a printable card with a QR code that guests can scan.",
+        image: "/images/projects/wifi-card.webp",
         link: "/projects/wifi-card-generator/index.html",
-        tags: ["Utility", "Security", "Web Tool"],
-        techStack: ["HTML5 Canvas", "QR Code Generation", "Vanilla JS"],
+        techStack: ["Vanilla JS", "QR Code Generation", "HTML & CSS"],
         problem:
             "Sharing complex WiFi passwords manually is error-prone and insecure.",
         outcome:
-            "Created a pure client-side solution that ensures credentials never leave the user's device.",
+            "The code is drawn in the browser, so credentials never leave the user's device.",
     },
     {
         id: "rubiks-cube",
         title: "Rubik's Cube Simulator",
         description:
-            "Interactive 3D puzzle engine featuring realistic physics and solver algorithms.",
-        image: "/images/projects/rubiks-cube.png",
+            "An interactive 3D cube with a timer, colour themes and solve statistics.",
+        image: "/images/projects/rubiks-cube.webp",
         link: "/projects/the-cube/index.html",
-        tags: ["3D", "Game Dev", "Interactive"],
-        techStack: ["Three.js", "WebGL", "Physics Engine"],
+        techStack: ["Three.js", "WebGL", "Vanilla JS"],
         problem:
-            "Building a performant 3D puzzle in the browser requires low-level optimization.",
+            "A drag on a flat screen has to become the right turn of the right face in 3D.",
         outcome:
-            "Achieved 60fps rendering on mobile devices with smooth touch controls.",
+            "Plays from 2x2 to 5x5 with mouse or touch, and keeps your best times in the browser.",
     },
     {
         id: "hug-bunny",
         title: "Hug Bunny Game",
         description:
-            "A browser-based interactive game built with vanilla JS and Canvas API, featuring custom animation loops and responsive touch controls.",
-        image: "/images/projects/hug-bunny.png",
+            "Walk a bear around the map and hug every sad bunny until all of them are happy.",
+        image: "/images/projects/hug-bunny.webp",
         link: "/projects/hug-bunny-game/hug-bunny-game.html",
-        tags: ["Game Dev", "Canvas", "Interactive"],
-        techStack: ["Canvas API", "Vanilla JS", "HTML5"],
+        techStack: ["Vanilla JS", "CSS Sprites", "HTML & CSS"],
         problem:
             "Building smooth character animation and collision detection without a game engine.",
         outcome:
-            "Delivered a playable browser game with frame-accurate animations and zero external dependencies.",
+            "A playable browser game made of plain page elements, with zero external dependencies.",
     },
     {
         id: "claw-machine",
-        title: "Physics-Based Claw Machine",
+        title: "Claw Machine",
         description:
-            "A realistic arcade simulation focusing on physics fidelity and collision detection.",
-        image: "/images/projects/claw-machine.png",
+            "An arcade claw machine you steer with two buttons to grab a pixel-art toy.",
+        image: "/images/projects/claw-machine.webp",
         link: "/projects/claw-machine/claw-machine.html",
-        tags: ["Simulation", "Physics"],
-        techStack: ["Matter.js", "Canvas API", "Game Logic"],
-        problem: "Simulating realistic grip physics in a browser environment.",
+        techStack: ["Vanilla JS", "CSS Animation", "Game Logic"],
+        problem: "Making a grab feel believable without a physics engine.",
         outcome:
-            "Implemented custom collision constraints to mimic arcade mechanisim.",
+            "Overlap checks decide which toy is caught, and it swings from the point where the claw closed.",
     },
 ];

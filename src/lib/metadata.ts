@@ -1,6 +1,7 @@
 import type {Metadata} from "next";
 
 export const SITE_URL = "https://shubhamxgupta.github.io";
+export const FEED_LINK = {"application/rss+xml": "/feed.xml"};
 
 /** Title, description, canonical URL and share card for one page. */
 export function pageMetadata({title, description, path, image = "/og.png", article = false}: {
@@ -13,7 +14,7 @@ export function pageMetadata({title, description, path, image = "/og.png", artic
     return {
         title,
         description,
-        alternates: {canonical: path},
+        alternates: {canonical: path, types: FEED_LINK},
         openGraph: {
             title,
             description,

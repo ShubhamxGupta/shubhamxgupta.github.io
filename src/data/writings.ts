@@ -24,7 +24,7 @@ export const writings: Post[] = [
         date: "Dec 15, 2025",
         readTime: "6 min read",
         tags: ["AI Systems", "Architecture", "System Design"],
-        coverImage: "/images/writing/ai-models-components.jpg",
+        coverImage: "/images/writing/ai-models-components.webp",
         featured: true,
         references: [
             {
@@ -41,8 +41,6 @@ export const writings: Post[] = [
             },
         ],
         content: `
-# Why I Treat AI Models as Stochastic Components, Not Magic
-
 In the rush to adopt generative AI, software teams frequently treat Large Language Models as omniscient black boxes. You inject unstructured prompt strings, cross your fingers, and pray the returned text adheres to your frontend's JSON parser.
 
 In production engineering, this mindset creates fragile, non-deterministic systems that fail silently under edge conditions. 
@@ -123,7 +121,7 @@ Engineering AI systems is not about chasing the newest benchmark; it is about es
         date: "Nov 02, 2025",
         readTime: "7 min read",
         tags: ["React", "Performance", "WebGL", "Real-Time"],
-        coverImage: "/images/writing/react-high-frequency.jpg",
+        coverImage: "/images/writing/react-high-frequency.webp",
         featured: false,
         references: [
             {
@@ -140,8 +138,6 @@ Engineering AI systems is not about chasing the newest benchmark; it is about es
             },
         ],
         content: `
-# Optimizing React for High-Frequency Telemetry & Data Streams
-
 Visualizing live neural network training metrics or microservice cluster health involves handling hundreds of telemetry updates per second. 
 
 When your data ingest pipeline pushes metrics at 60Hz or higher, standard React component state quickly falls apart. The reconciliation engine chokes on re-rendering schedules, garbage collection spikes occur, and the browser main thread drops frames.
@@ -236,7 +232,7 @@ When building telemetry and AI visualization tools, remember: **React is an orch
         date: "Jan 22, 2026",
         readTime: "8 min read",
         tags: ["Compiler Tools", "Kotlin", "Static Analysis", "Research"],
-        coverImage: "/images/writing/ast-migration-compose.jpg",
+        coverImage: "/images/writing/ast-migration-compose.webp",
         featured: false,
         references: [
             {
@@ -253,8 +249,6 @@ When building telemetry and AI visualization tools, remember: **React is an orch
             },
         ],
         content: `
-# Automating UI Modernization: Engineering an XML-to-Compose AST Engine
-
 Migrating large enterprise mobile codebases from imperative XML layouts to declarative Jetpack Compose is historically an arduous, error-prone manual undertaking.
 
 During our research initiative at **Samsung PRISM**, our team was tasked with eliminating this friction: designing an automated migration tooling pipeline that translates legacy XML view trees into idiomatic, performant Jetpack Compose components while enforcing security guidelines.
@@ -271,13 +265,14 @@ We built our engine upon **Abstract Syntax Tree (AST)** transformations:
 3. **Static Analysis & Security Inspector**: Intercepting hardcoded secrets, plain-text API credentials, or unsafe view attributes before emitting code.
 4. **Kotlin Code Synthesis**: Emitting formatted, type-safe \`@Composable\` functions.
 
-\`\`\`mermaid
-graph LR
-    A[Legacy XML Layout] --> B[AST Parser & IR]
-    B --> C[Security Linter Rules]
-    C --> D[Constraint Graph Solver]
-    D --> E[Kotlin Compose Synthesizer]
-    E --> F[Idiomatic @Composable]
+\`\`\`flow
+Pipeline
+Legacy XML layout
+AST parser & IR
+Security linter rules
+Constraint graph solver
+Kotlin Compose synthesizer
+Idiomatic @Composable
 \`\`\`
 
 ---
@@ -322,7 +317,7 @@ class SecurityAuditVisitor : XmlVisitor() {
         date: "Feb 18, 2026",
         readTime: "7 min read",
         tags: ["Distributed Systems", "Telemetry", "Observability", "Backend"],
-        coverImage: "/images/writing/realtime-observability.jpg",
+        coverImage: "/images/writing/realtime-observability.webp",
         featured: false,
         references: [
             {
@@ -339,13 +334,11 @@ class SecurityAuditVisitor : XmlVisitor() {
             },
         ],
         content: `
-# Real-Time Telemetry & Distributed Observability at Scale
-
 In distributed microservice ecosystems, a single user click can trigger a cascade of dozens of inter-service RPC calls across authentication, inventory, pricing, and notification clusters.
 
 When an end-user experiences a 400ms latency spike, pinpointing which node in the directed acyclic graph caused the degradation is impossible without contextual distributed tracing.
 
-Working on real-time monitoring and visualization platforms at **Walmart Global Tech**, we designed telemetry systems focused on three core engineering pillars: context propagation, adaptive sampling, and zero-allocation tracing buffers.
+A useful tracing pipeline rests on three pillars: context propagation, adaptive sampling, and a visual map of the call graph.
 
 ---
 
@@ -359,7 +352,7 @@ traceparent: 00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01
           version          trace-id                 parent-id   flags
 \`\`\`
 
-In our asynchronous FastAPI and Node.js microservices, we ensured middleware automatically extracts and injects these headers into downstream requests:
+In an asynchronous FastAPI service, middleware can read the incoming header, start a new span, and hand the context on:
 
 \`\`\`python
 from fastapi import Request, Response
@@ -367,7 +360,9 @@ import uuid
 
 @app.middleware("http")
 async def distributed_tracing_middleware(request: Request, call_next):
-    trace_id = request.headers.get("X-Trace-ID", uuid.uuid4().hex)
+    # version-traceid-parentid-flags
+    parent = request.headers.get("traceparent", "").split("-")
+    trace_id = parent[1] if len(parent) == 4 else uuid.uuid4().hex
     span_id = uuid.uuid4().hex[:16]
     
     # Attach to request context for structured logging
@@ -375,7 +370,7 @@ async def distributed_tracing_middleware(request: Request, call_next):
     request.state.span_id = span_id
 
     response: Response = await call_next(request)
-    response.headers["X-Trace-ID"] = trace_id
+    response.headers["traceparent"] = f"00-{trace_id}-{span_id}-01"
     return response
 \`\`\`
 

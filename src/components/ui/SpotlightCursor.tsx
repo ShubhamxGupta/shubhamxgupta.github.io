@@ -1,92 +1,26 @@
 "use client";
 
-import {useEffect, useState} from "react";
-import {
-    motion,
-    useSpring,
-    useMotionValue,
-    useMotionTemplate,
-} from "framer-motion";
+import {useEffect, useRef} from "react";
 
+/** A soft glow behind the pointer. Moves one small layer, so the page itself is never repainted. */
 export default function SpotlightCursor() {
-    const mouseX = useMotionValue(0);
-    const mouseY = useMotionValue(0);
-
-    const [isClicking, setIsClicking] = useState(false);
-
-    // Smooth out the mouse movement
-    // We'll use a slightly stiffer spring for the "tight" feel the user wants
-    const springConfig = {damping: 25, stiffness: 400};
-    const springX = useSpring(mouseX, springConfig);
-    const springY = useSpring(mouseY, springConfig);
+    const glow = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
-        const handleMouseDown = () => setIsClicking(true);
-        const handleMouseUp = () => setIsClicking(false);
-
-        window.addEventListener("mousedown", handleMouseDown);
-        window.addEventListener("mouseup", handleMouseUp);
-
-        return () => {
-            window.removeEventListener("mousedown", handleMouseDown);
-            window.removeEventListener("mouseup", handleMouseUp);
+        const onMove = (event: PointerEvent) => {
+            if (event.pointerType !== "mouse" || !glow.current) return;
+            glow.current.style.translate = `${event.clientX - 60}px ${event.clientY - 60}px`;
+            glow.current.style.opacity = "1";
         };
+        window.addEventListener("pointermove", onMove, {passive: true});
+        return () => window.removeEventListener("pointermove", onMove);
     }, []);
-
-    // Normal: 120px (very focused). Click: 80px (pinpoint).
-    // Opacity slightly higher to compensate for smaller size.
-    const size = isClicking ? 30 : 60;
-    const opacity = isClicking ? 0.35 : 0.2;
-
-    const background = useMotionTemplate`radial-gradient(
-    ${size}px circle at ${springX}px ${springY}px,
-    rgba(129, 140, 248, ${opacity}),
-    transparent 80%
-  )`;
-
-    useEffect(() => {
-        const handleMouseMove = (e: MouseEvent) => {
-            mouseX.set(e.clientX);
-            mouseY.set(e.clientY);
-        };
-
-        // Only show on desktop/if available
-        if (window.matchMedia("(pointer: fine)").matches) {
-            window.addEventListener("mousemove", handleMouseMove);
-        }
-
-        return () => {
-            window.removeEventListener("mousemove", handleMouseMove);
-        };
-    }, [mouseX, mouseY]);
-
-    // Track if we should show the cursor (desktop only)
-    const [showCursor, setShowCursor] = useState(false);
-
-    useEffect(() => {
-        // Check initial state
-        const checkPointer = () => {
-            setShowCursor(window.matchMedia("(pointer: fine)").matches);
-        };
-        checkPointer();
-
-        // Listen for pointer media query changes
-        const mediaQuery = window.matchMedia("(pointer: fine)");
-        const handleChange = (e: MediaQueryListEvent) => setShowCursor(e.matches);
-
-        mediaQuery.addEventListener("change", handleChange);
-        return () => mediaQuery.removeEventListener("change", handleChange);
-    }, []);
-
-    // Don't render anything if not on a "fine" pointer device (mobile/tablet)
-    if (!showCursor) return null;
 
     return (
-        <motion.div
-            className="pointer-events-none fixed inset-0 z-30 transition-opacity duration-300"
-            style={{
-                background: background,
-            }}
+        <div
+            ref={glow}
+            aria-hidden="true"
+            className="pointer-events-none fixed top-0 left-0 z-30 size-30 rounded-full bg-[radial-gradient(circle,rgb(129_140_248/0.2),transparent_65%)] opacity-0 will-change-[translate]"
         />
     );
 }

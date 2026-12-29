@@ -1,43 +1,56 @@
-import {ProjectCarousel} from "./ProjectCarousel";
-import {Sparkles, ArrowRight} from "lucide-react";
+import Image from "next/image";
+import {ArrowUpRight} from "lucide-react";
 import {SiGithub} from "@icons-pack/react-simple-icons";
+import {clsx} from "clsx";
+import Section from "@/components/ui/Section";
+import {projectsData, type Project} from "@/data/projects";
 
 export default function Projects() {
     return (
-        <section
-            id="projects"
-            className="py-28 sm:py-36 relative overflow-clip border-t border-stone-200/80 dark:border-stone-800/80"
-        >
-            <div className="container max-w-5xl mx-auto px-6 relative z-10">
-                <div className="mb-14 text-center sm:text-left">
-                    <div className="reveal inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-stone-100 dark:bg-[#1c1917] border border-stone-200/80 dark:border-stone-800/80 text-stone-600 dark:text-stone-400 text-xs font-mono font-medium uppercase tracking-wider mb-4">
-                        <Sparkles size={13} className="text-indigo-500" />
-                        <span>Interactive Works</span>
-                    </div>
-                    <h2 className="reveal font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stone-900 dark:text-[#fafaf9]">
-                        Selected Projects &amp; Demos
-                    </h2>
-                    <p className="reveal mt-3 text-base sm:text-lg text-stone-600 dark:text-stone-400 max-w-2xl font-normal leading-relaxed">
-                        Interactive experiments, physics engines, and web applications built with attention to latency and spatial design.
-                    </p>
-                </div>
+        <Section id="projects" title="Projects & demos" intro="One full product and four small things you can play with right now.">
+            <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2">
+                {projectsData.map((project, index) => <ProjectCard key={project.id} project={project} featured={index === 0} />)}
+            </div>
+            <a
+                href="https://github.com/ShubhamxGupta"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-14 inline-flex items-center gap-2 font-medium text-accent hover:underline"
+            >
+                <SiGithub size={16} />
+                More on GitHub
+            </a>
+        </Section>
+    );
+}
 
-                {/* 3D Carousel Implementation */}
-                <ProjectCarousel />
-
-                <div className="text-center mt-12">
-                    <a
-                        href="https://github.com/ShubhamxGupta"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 transition-colors group"
-                    >
-                        <SiGithub size={16} />
-                        <span>Explore full open-source archive on GitHub</span>
-                        <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+function ProjectCard({project, featured}: Readonly<{project: Project; featured: boolean}>) {
+    return (
+        <article className={clsx(featured && "grid gap-6 sm:col-span-2 md:grid-cols-2 md:items-center md:gap-10")}>
+            <div className="overflow-hidden rounded-2xl border border-line bg-card">
+                <Image src={project.image} alt="" width={1200} height={675} className="aspect-video w-full object-cover" />
+            </div>
+            <div className={clsx(!featured && "mt-5")}>
+                <h3 className={clsx("font-display font-bold tracking-tight", featured ? "text-3xl" : "text-xl")}>{project.title}</h3>
+                <p className="mt-2 leading-relaxed text-muted">{project.description}</p>
+                <dl className="mt-4 space-y-2 leading-relaxed">
+                    <div><dt className="inline font-semibold">Problem: </dt><dd className="inline text-muted">{project.problem}</dd></div>
+                    <div><dt className="inline font-semibold">Outcome: </dt><dd className="inline text-muted">{project.outcome}</dd></div>
+                </dl>
+                <p className="mt-4 text-sm text-faint">{project.techStack.join(" · ")}</p>
+                <div className="mt-4 flex gap-5 font-medium">
+                    <a href={project.link} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title}`} className="inline-flex items-center gap-1.5 text-accent hover:underline">
+                        Open
+                        <ArrowUpRight size={16} />
                     </a>
+                    {project.github && (
+                        <a href={project.github} target="_blank" rel="noopener noreferrer" aria-label={`Source code of ${project.title}`} className="inline-flex items-center gap-1.5 text-muted hover:underline">
+                            <SiGithub size={15} />
+                            Source
+                        </a>
+                    )}
                 </div>
             </div>
-        </section>
+        </article>
     );
 }

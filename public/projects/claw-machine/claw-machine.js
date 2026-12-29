@@ -398,6 +398,7 @@ const horiBtn = new Button({
   className: 'hori-btn',
   isLocked: true,
   pressAction: () => {
+    if (horiBtn.isLocked) return
     arm.el.classList.remove('missed')
     vertRail.move({
       moveKey: 'x',
@@ -406,6 +407,7 @@ const horiBtn = new Button({
     })
   },
   releaseAction: () => {
+    if (horiBtn.isLocked) return
     clearInterval(vertRail.interval)
     stopHoriBtnAndActivateVertBtn()
   },
@@ -422,6 +424,7 @@ const vertBtn = new Button({
     })
   },
   releaseAction: () => {
+    if (vertBtn.isLocked) return
     clearInterval(armJoint.interval)
     vertBtn.deactivate()
     getClosestToy()

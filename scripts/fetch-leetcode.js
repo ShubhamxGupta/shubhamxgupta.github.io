@@ -16,13 +16,24 @@ const QUERY = `
         acSubmissionNum { difficulty count submissions }
         totalSubmissionNum { difficulty submissions }
       }
-      userCalendar { streak totalActiveDays }
+      userCalendar { streak totalActiveDays submissionCalendar }
     }
     userContestRanking(username: $username) {
       attendedContestsCount rating globalRanking topPercentage badge { name }
     }
   }
 `;
+
+/** The API sends submissions per day as a JSON string keyed by Unix time. */
+function formatCalendar(calendar) {
+    if (!calendar?.submissionCalendar) return null;
+    const {streak, totalActiveDays, submissionCalendar} = calendar;
+    const days = Object.entries(JSON.parse(submissionCalendar))
+        .filter(([, count]) => count > 0)
+        .sort(([a], [b]) => a - b)
+        .map(([seconds, count]) => [new Date(seconds * 1000).toISOString().slice(0, 10), count]);
+    return {streak, totalActiveDays, days: Object.fromEntries(days)};
+}
 
 /** Maps the API response to our JSON; throws if a required number is missing. */
 function formatStats({allQuestionsCount, matchedUser, userContestRanking: contest}, previous) {
@@ -61,7 +72,7 @@ function formatStats({allQuestionsCount, matchedUser, userContestRanking: contes
                 badge: contest.badge?.name ?? previous.contest.badge,
             }
             : previous.contest,
-        calendar: matchedUser.userCalendar ?? previous.calendar,
+        calendar: formatCalendar(matchedUser.userCalendar) ?? previous.calendar,
     };
 }
 

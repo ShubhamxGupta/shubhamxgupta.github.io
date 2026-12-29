@@ -18,10 +18,10 @@ export const experienceData: ExperienceItem[] = [
         period: "May 2026 - Jul 2026",
         type: "work",
         description:
-            "Working under the Tires, Batteries, and Chargers (TBC) department to build internal monitoring tools and platforms.",
+            "Worked with the Tires, Batteries, and Chargers (TBC) department on internal monitoring tools and platforms.",
         achievements: [
-            "Developing a real-time monitoring and visualization dashboard to track API calls and service-to-service communication across different microservices",
-            "Engineering a team t-shirt merchandise website as a side project, incorporating Single Sign-On (SSO) authentication for secure internal access",
+            "Built a real-time monitoring and visualization dashboard to track API calls and service-to-service communication across different microservices",
+            "Built a team t-shirt merchandise website as a side project, with Single Sign-On (SSO) authentication for secure internal access",
         ],
         active: false,
         logo: "/experience/walmart.jpg",
@@ -29,15 +29,15 @@ export const experienceData: ExperienceItem[] = [
     {
         id: "samsung",
         role: "Team Lead - Research Intern",
-        company: "Samsung PRISM Remote",
-        period: "Jun 2025 - May 2026",
+        company: "Samsung PRISM (Remote)",
+        period: "Aug 2025 - May 2026",
         type: "work",
         description:
-            "Leading a 4-person team in developing a secure XML-to-Jetpack Compose migration tool.",
+            "Led a 4-person team building a secure XML-to-Jetpack Compose migration tool.",
         achievements: [
             "Reduced UI modernization efforts by approximately 40%",
             "Engineered static analysis rules in Kotlin to preemptively detect insecure XML patterns (e.g., hardcoded secrets) prior to conversion",
-            "Conducting bi-weekly code reviews and enforcing secure coding guidelines, resulting in zero critical vulnerabilities in the beta release",
+            "Ran bi-weekly code reviews and enforced secure coding guidelines, resulting in zero critical vulnerabilities in the beta release",
         ],
         active: false,
         logo: "/experience/samsung.png",
@@ -46,7 +46,7 @@ export const experienceData: ExperienceItem[] = [
         id: "bluestocks",
         role: "Software Developer Intern",
         company: "BlueStocks Fintech",
-        period: "May 2025 - June 2025",
+        period: "May 2025 - Jun 2025",
         type: "work",
         description:
             "Worked with high-quality standards and best practices in Software Development.",
@@ -68,9 +68,9 @@ export const experienceData: ExperienceItem[] = [
         description:
             "Established expertise in Web Development during the internship program.",
         achievements: [
-            "Consistently delivered high-quality and efficient solutions codes",
+            "Consistently delivered high-quality, efficient code",
             "Effectively communicated complex concepts to co-workers",
-            "Developed valuable projects and experience in website making",
+            "Built websites from design to delivery",
         ],
         active: false,
         logo: "/experience/sparks-foundation.jpg",
@@ -91,7 +91,7 @@ export const experienceData: ExperienceItem[] = [
         company: "Maheshwari Public School, Jaipur",
         period: "2011 - 2023",
         type: "education",
-        description: "Xth Percentage: 90% || XIIth Percentage: 80%",
+        description: "Class XII: 80% · Class X: 90%",
         active: false,
         logo: "/experience/mps.jpg",
     },

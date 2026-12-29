@@ -1,34 +1,19 @@
 import type {Metadata} from "next";
-import {Space_Grotesk, DM_Sans, JetBrains_Mono} from "next/font/google";
+import {DM_Sans, JetBrains_Mono, Space_Grotesk} from "next/font/google";
+import {ThemeProvider} from "next-themes";
+import React from "react";
 import Footer from "@/components/layout/Footer";
-import Terminal from "@/components/terminal/Terminal";
-import ScrollProgress from "@/components/ui/ScrollProgress";
-import {CommandMenu} from "@/components/ui/CommandMenu";
-import SpotlightCursor from "@/components/ui/SpotlightCursor";
 import {Dock} from "@/components/ui/Dock";
 import {MobileMenu} from "@/components/ui/MobileMenu";
-import {ThemeProvider} from "@/components/theme/ThemeProvider";
+import {Overlays} from "@/components/ui/Overlays";
+import SpotlightCursor from "@/components/ui/SpotlightCursor";
+import {SOCIALS} from "@/data/navigation";
 import {pageMetadata, SITE_URL} from "@/lib/metadata";
 import "./globals.css";
-import React from "react";
 
-const displayFont = Space_Grotesk({
-    variable: "--font-display",
-    subsets: ["latin"],
-    weight: ["500", "600", "700"],
-});
-
-const sansFont = DM_Sans({
-    variable: "--font-sans",
-    subsets: ["latin"],
-    weight: ["400", "500", "600", "700"],
-});
-
-const monoFont = JetBrains_Mono({
-    variable: "--font-mono",
-    subsets: ["latin"],
-    weight: ["400", "500"],
-});
+const displayFont = Space_Grotesk({variable: "--font-display", subsets: ["latin"], weight: ["500", "600", "700"]});
+const sansFont = DM_Sans({variable: "--font-sans", subsets: ["latin"], weight: ["400", "500", "600", "700"]});
+const monoFont = JetBrains_Mono({variable: "--font-mono", subsets: ["latin"], weight: ["400", "500"]});
 
 const title = "Shubham Gupta — Software Engineer & ML Systems Builder";
 
@@ -40,88 +25,61 @@ export const metadata: Metadata = {
         path: "/",
     }),
     title: {default: title, template: "%s | Shubham Gupta"},
-    alternates: null,
+    alternates: null, // each page sets its own canonical URL
     metadataBase: new URL(SITE_URL),
+    manifest: "/site.webmanifest",
+    icons: {
+        icon: [
+            {url: "/favicon-32x32.png", sizes: "32x32", type: "image/png"},
+            {url: "/favicon-16x16.png", sizes: "16x16", type: "image/png"},
+        ],
+        apple: "/apple-touch-icon.png",
+    },
 };
 
-export default function RootLayout({
-                                       children,
-                                   }: Readonly<{
-    children: React.ReactNode;
-}>) {
+const person = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: "Shubham Gupta",
+    url: SITE_URL,
+    jobTitle: "Software Engineer",
+    sameAs: SOCIALS.map((social) => social.href),
+    knowsAbout: [
+        "Artificial Intelligence",
+        "Machine Learning",
+        "Deep Learning",
+        "Computer Vision",
+        "Distributed Systems",
+        "Software Engineering",
+    ],
+};
+
+export default function RootLayout({children}: Readonly<{children: React.ReactNode}>) {
     return (
-        <html lang="en" data-scroll-behavior="smooth" className="scroll-smooth" suppressHydrationWarning>
-        <head>
-            <link
-                rel="apple-touch-icon"
-                sizes="180x180"
-                href="/apple-touch-icon.png"
-            />
-            <link
-                rel="icon"
-                type="image/png"
-                sizes="32x32"
-                href="/favicon-32x32.png"
-            />
-            <link
-                rel="icon"
-                type="image/png"
-                sizes="16x16"
-                href="/favicon-16x16.png"
-            />
-            <link rel="manifest" href="/site.webmanifest"/>
-        </head>
-        <body
-            className={`${displayFont.variable} ${sansFont.variable} ${monoFont.variable} antialiased bg-[#fafaf9] dark:bg-[#0c0a09] text-[#1c1917] dark:text-[#fafaf9] font-sans relative transition-colors duration-300 selection:bg-indigo-500/20 selection:text-indigo-400`}
-        >
-        <ThemeProvider
-            attribute="class"
-            defaultTheme="dark"
-            enableSystem={false}
-            disableTransitionOnChange={false}
-        >
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify({
-                        "@context": "https://schema.org",
-                        "@type": "Person",
-                        name: "Shubham Gupta",
-                        url: SITE_URL,
-                        jobTitle: "Software Engineer",
-                        sameAs: [
-                            "https://github.com/ShubhamxGupta",
-                            "https://www.linkedin.com/in/shubhamxgupta",
-                        ],
-                        knowsAbout: [
-                            "Artificial Intelligence",
-                            "Machine Learning",
-                            "Deep Learning",
-                            "Computer Vision",
-                            "Distributed Systems",
-                            "Software Engineering",
-                        ],
-                    }).replace(/</g, "\\u003c"),
-                }}
-            />
-            <div className="hidden md:block">
-                <SpotlightCursor/>
-            </div>
-            <CommandMenu/>
-            <ScrollProgress/>
-
-            {/* Navigation: macOS Dock */}
-            <div className="hidden md:block">
-                <Dock/>
-            </div>
-            <MobileMenu/>
-
-            <main className="min-h-screen flex flex-col pb-28">{children}</main>
-
-            <Terminal/>
-            <Footer/>
-        </ThemeProvider>
-        </body>
+        <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
+            <body
+                className={`${displayFont.variable} ${sansFont.variable} ${monoFont.variable} bg-page font-sans text-ink antialiased selection:bg-accent/25`}
+            >
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{__html: JSON.stringify(person).replace(/</g, "\\u003c")}}
+                />
+                <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
+                    <a
+                        href="#main"
+                        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-page"
+                    >
+                        Skip to content
+                    </a>
+                    <div aria-hidden="true" className="scroll-progress fixed inset-x-0 top-0 z-50 h-0.5 origin-left bg-accent" />
+                    <SpotlightCursor />
+                    <Dock />
+                    <MobileMenu />
+                    <main id="main" className="min-h-screen">{children}</main>
+                    <Footer />
+                    <Overlays />
+                </ThemeProvider>
+            </body>
         </html>
     );
 }

@@ -43,3 +43,6 @@ skills-lock.json
 
 /.idea/
 /.agents/
+# playwright
+/test-results/
+/playwright-report/

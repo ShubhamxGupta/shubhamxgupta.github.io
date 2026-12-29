@@ -1,5 +1,4 @@
 /* eslint-disable @typescript-eslint/no-require-imports */
-// Run with: node --test scripts/fetch-leetcode.test.js
 const test = require("node:test");
 const assert = require("node:assert");
 const {formatStats} = require("./fetch-leetcode");
@@ -13,7 +12,7 @@ const response = () => ({
             acSubmissionNum: levels({count: 10, submissions: 20}),
             totalSubmissionNum: levels({submissions: 40}),
         },
-        userCalendar: {streak: 0, totalActiveDays: 3},
+        userCalendar: {streak: 0, totalActiveDays: 2, submissionCalendar: '{"1767052800": 4, "1766966400": 1, "1767139200": 0}'},
     },
     userContestRanking: null,
 });
@@ -31,4 +30,14 @@ test("throws instead of inventing numbers when stats are missing", () => {
     const broken = response();
     broken.matchedUser.submitStats.acSubmissionNum = [];
     assert.throws(() => formatStats(broken, previous));
+});
+
+test("turns the submission calendar into dates, oldest first, without empty days", () => {
+    assert.deepEqual(Object.entries(formatStats(response(), previous).calendar.days), [["2025-12-29", 1], ["2025-12-30", 4]]);
+});
+
+test("keeps the previous calendar when LeetCode sends none", () => {
+    const partial = response();
+    partial.matchedUser.userCalendar = null;
+    assert.deepEqual(formatStats(partial, previous).calendar, previous.calendar);
 });
